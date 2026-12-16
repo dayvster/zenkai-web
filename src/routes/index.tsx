@@ -16,6 +16,7 @@ import { Readybar } from "~/components/readybar";
 import { DownloadSection } from "~/components/DownloadSection";
 import { ScreenshotTabs } from "~/components/ScreenshotTabs";
 import Seo, { SITE_URL } from "~/components/Seo";
+import { FaqSection, faqJsonLd } from "~/components/FaqSection";
 
 const buildCmd = `git clone https://github.com/dayvster/zenkai
 cd zenkai
@@ -39,23 +40,61 @@ const softwareJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Zenkai",
-  description: "A fast, keyboard-driven app launcher and window switcher, built with Zig and Qt6.",
+  alternateName: "Zenkai Launcher",
+  description: "A fast, keyboard-driven app launcher and window switcher for Linux, Windows and macOS, built with Zig and Qt6.",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og-image.png`,
+  screenshot: [
+    `${SITE_URL}/imgs/screens/launcher.webp`,
+    `${SITE_URL}/imgs/screens/switcher.webp`,
+    `${SITE_URL}/imgs/screens/file-actions.webp`,
+    `${SITE_URL}/imgs/screens/calculator.webp`,
+  ],
   applicationCategory: "UtilitiesApplication",
+  applicationSubCategory: "Application launcher",
   operatingSystem: "Linux, Windows, macOS",
+  isAccessibleForFree: true,
   license: "https://www.gnu.org/licenses/gpl-3.0.html",
   downloadUrl: "https://github.com/dayvster/zenkai/releases/latest",
+  installUrl: `${SITE_URL}/docs/installation/`,
+  softwareHelp: `${SITE_URL}/docs/`,
   codeRepository: "https://github.com/dayvster/zenkai",
+  programmingLanguage: "Zig",
+  featureList: [
+    "Fuzzy search for apps, files and folders",
+    "Window switching on KDE Plasma, Hyprland, Sway, X11, Windows and macOS",
+    "Snap, maximize and move windows from the keyboard",
+    "File previews and file actions",
+    "Calculator, unit and currency conversion",
+    "Clipboard history",
+    "Browser tabs, history and bookmarks search",
+    "Emoji picker",
+    "dmenu mode for scripts",
+    "65+ themes",
+    "Lua plugins",
+  ],
+  keywords: "app launcher, application launcher, window switcher, Wayland launcher, Linux launcher, Raycast alternative, Alfred alternative, rofi alternative, PowerToys Run alternative, KRunner alternative",
   author: { "@type": "Person", name: "dayvster", url: "https://dayvster.com" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+// The site itself, so search engines show "Zenkai" as its name.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Zenkai",
+  alternateName: "Zenkai Launcher",
+  url: `${SITE_URL}/`,
+  inLanguage: "en",
 };
 
 export default function Home() {
   return (
     <MainLayout>
-      <Seo description="Fast, keyboard-driven launcher and window switcher for Linux, macOS and Windows, built with Zig and Qt6. Launch apps, switch windows, browse files and calculate from one search bar." />
-      <script type="application/ld+json" innerHTML={JSON.stringify(softwareJsonLd)} />
+      <Seo
+        description="Free, open source app launcher and window switcher for Linux, Windows and macOS. Launch apps, switch windows on Wayland and find files from one search bar."
+        jsonLd={[websiteJsonLd, softwareJsonLd, faqJsonLd]}
+      />
       <section class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center mt-6 sm:mt-16 px-4 sm:px-6">
         <div class="flex flex-col gap-5 w-full items-center lg:items-start text-center lg:text-left">
           {/* Both release lookups wait in their own boundary, so the rest of the page renders
@@ -89,7 +128,7 @@ export default function Home() {
             <a href="#download">
               <Button variant="solid" class="w-full sm:w-auto cursor-pointer gap-2 text-black fill-black">
                 <Download />
-                Download for Linux
+                Download Zenkai
               </Button>
             </a>
             <a href="https://github.com/dayvster/zenkai" target="_blank">
@@ -109,7 +148,7 @@ export default function Home() {
             />
             <span>Open source · GPL-3.0</span>
             <span>No account, no telemetry</span>
-            <span>macOS & Windows: build from source</span>
+            <span>Linux, Windows & macOS</span>
           </div>
         </div>
 
@@ -182,6 +221,10 @@ export default function Home() {
 
       <section class="mt-16 sm:mt-32 px-4 sm:px-6">
         <CliFlags />
+      </section>
+
+      <section class="mt-16 sm:mt-32 px-4 sm:px-6">
+        <FaqSection />
       </section>
 
       <section class="mt-16 sm:mt-32 px-4 sm:px-6">
