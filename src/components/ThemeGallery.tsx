@@ -100,7 +100,7 @@ export function ThemeCard(props: { name: string; desc: string }) {
           </div>
         </div>
         <img
-          src={`/imgs/${props.name}.png`}
+          src={`/imgs/${props.name}.webp`}
           alt={props.name}
           class="w-full"
           loading="lazy"
