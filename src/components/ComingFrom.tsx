@@ -1,6 +1,7 @@
 import { createSignal, For, Show } from "solid-js";
 import { Card } from "./Card";
 import { launchers, type Launcher } from "~/lib/switching";
+import { Rich } from "./Rich";
 
 // The "What you'll love / Worth knowing / Bring your habits" panel for one launcher. Used on
 // the home page (one at a time, picked with tabs) and on /switching (all of them).
@@ -13,7 +14,7 @@ export const LauncherDetail = (props: { launcher: Launcher }) => (
           {(item) => (
             <li class="flex items-start gap-2.5 text-sm text-fg leading-relaxed">
               <span class="mt-0.5 text-primary font-bold shrink-0">✓</span>
-              <span>{item}</span>
+              <span><Rich text={item} /></span>
             </li>
           )}
         </For>
@@ -27,7 +28,7 @@ export const LauncherDetail = (props: { launcher: Launcher }) => (
             {(item) => (
               <li class="flex items-start gap-2.5 text-sm text-fg leading-relaxed">
                 <span class="mt-2 w-1.5 h-1.5 rounded-full bg-base-50 shrink-0" />
-                <span>{item}</span>
+                <span><Rich text={item} /></span>
               </li>
             )}
           </For>
@@ -35,7 +36,7 @@ export const LauncherDetail = (props: { launcher: Launcher }) => (
       </div>
       <div class="rounded-xl border border-primary/30 bg-primary/5 p-4">
         <p class="text-xs font-semibold uppercase tracking-widest text-primary-100 mb-1.5">Bring your habits</p>
-        <p class="text-sm text-white leading-relaxed">{props.launcher.tip}</p>
+        <p class="text-sm text-fg leading-relaxed"><Rich text={props.launcher.tip} /></p>
       </div>
     </div>
   </div>

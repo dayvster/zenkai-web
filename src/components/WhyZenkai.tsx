@@ -6,6 +6,7 @@ import { Globe } from "./svgs/Globe";
 import { Bolt } from "./svgs/Bolt";
 import { Palette } from "./svgs/Palette";
 import { Code } from "./svgs/Code";
+import { Rich } from "./Rich";
 
 // The reasons to pick Zenkai over the launcher people already have. Each one is something
 // most other launchers can't do, or only do on one platform or behind a paid plan.
@@ -43,7 +44,7 @@ const reasons = [
   {
     icon: Palette,
     title: "Free. Really free.",
-    desc: "No account, no telemetry, no Pro plan. Every feature is in the box, the code is GPL-3.0, and 65+ themes and Lua plugins make it yours.",
+    desc: "**No account, no sign-in**, no telemetry, no Pro plan. Every feature is in the box, the code is GPL-3.0, and 65+ themes and Lua plugins make it yours.",
     proof: "GPL-3.0 · no sign-in",
   },
 ];
@@ -68,7 +69,7 @@ export const WhyZenkai = () => (
                 <Icon size={20} />
               </span>
               <h3 class="text-lg font-bold text-white leading-snug">{r.title}</h3>
-              <p class="text-sm text-fg leading-relaxed flex-1">{r.desc}</p>
+              <p class="text-sm text-fg leading-relaxed flex-1"><Rich text={r.desc} /></p>
               <code class="self-start text-xs font-mono text-primary bg-primary/10 rounded px-2 py-1">{r.proof}</code>
             </Card>
           );
