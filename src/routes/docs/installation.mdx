@@ -35,20 +35,28 @@ Your AUR helper updates it with the rest of your system. Window switching on KDE
 
 ## Download a release
 
-Linux releases come as an **AppImage**, a **.deb** package, an **Arch** package and a plain tarball, for 64-bit and 32-bit x86:
+Every [release](https://github.com/dayvster/zenkai/releases) is built by GitHub Actions and comes with a `SHA256SUMS.txt` to check the files against. Linux releases come as an **AppImage**, a **.deb** package, an **Arch** package and a plain tarball, for 64-bit x86:
 
 ```bash
 # AppImage
-chmod +x zenkai-*-x86_64.AppImage && ./zenkai-*-x86_64.AppImage
+chmod +x zenkai-*-linux-x64.AppImage && ./zenkai-*-linux-x64.AppImage
 
 # Debian / Ubuntu
-sudo apt install ./zenkai_*_amd64.deb
+sudo apt install ./zenkai-*-linux-x64.deb
 
 # Arch
-sudo pacman -U zenkai-*-x86_64.pkg.tar.zst
+sudo pacman -U zenkai-*-linux-x64.pkg.tar.zst
 ```
 
-Windows and macOS don't have prebuilt releases yet, so build them from source as described below. Once installed, [set up a hotkey](/docs/hotkeys).
+macOS releases come as a zipped app bundle for Apple Silicon (`zenkai-*-macos-arm64.zip`). It isn't notarized, so macOS blocks it the first time: after unzipping, clear the quarantine flag, or allow it under **System Settings → Privacy & Security → Open Anyway**.
+
+```bash
+xattr -dr com.apple.quarantine Zenkai.app
+```
+
+Windows releases come as a portable zip (`zenkai-*-windows-x64.zip`): unzip it anywhere and run `zenkai.exe` from the folder inside. The latest release, v1.7, has no Windows build because its clipboard history is Linux-only; [v1.4](https://github.com/dayvster/zenkai/releases/tag/v1.4) has one, and the next release brings it back. You can also build it from source as described below.
+
+Once installed, [set up a hotkey](/docs/hotkeys).
 
 ## Requirements
 

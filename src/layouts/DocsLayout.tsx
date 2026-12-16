@@ -1,7 +1,7 @@
 import { JSX } from "solid-js";
 import { useLocation } from "@solidjs/router";
 import MainLayout from "./MainLayout";
-import Seo from "~/components/Seo";
+import Seo, { pageUrl, SITE_URL } from "~/components/Seo";
 
 // The sidebar, and each page's title and description for search engines.
 const pages = [
@@ -33,7 +33,35 @@ export const DocsLayout = (props: Props) => {
 
   return (
     <MainLayout>
-      <Seo title={page().title ?? page().label} description={page().description} />
+      <Seo
+        title={page().title ?? page().label}
+        description={page().description}
+        type="article"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Zenkai", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Docs", item: pageUrl("/docs") },
+              ...(page().href === "/docs"
+                ? []
+                : [{ "@type": "ListItem", position: 3, name: page().label, item: pageUrl(page().href) }]),
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            headline: page().title ?? page().label,
+            description: page().description,
+            url: pageUrl(page().href),
+            image: `${SITE_URL}/og-image.png`,
+            inLanguage: "en",
+            author: { "@type": "Person", name: "dayvster", url: "https://dayvster.com" },
+            about: { "@type": "SoftwareApplication", name: "Zenkai", url: `${SITE_URL}/` },
+          },
+        ]}
+      />
       <div class="px-4 sm:px-6 py-12 sm:py-20 max-w-6xl mx-auto">
         <div class="flex flex-col lg:flex-row gap-10">
           <nav class="lg:w-48 shrink-0">

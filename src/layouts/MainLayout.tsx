@@ -20,7 +20,7 @@ export const MainLayout = (props: Props) => {
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12">
             <div>
               <p class="text-sm font-bold text-white mb-3">Zenkai</p>
-              <p class="text-xs text-muted leading-relaxed mb-4">A fast launcher and window switcher for Linux, macOS and Windows. Written in Zig with Qt6.</p>
+              <p class="text-xs text-muted leading-relaxed mb-4">Your whole desktop from the keyboard: apps, windows, files and browser tabs in one search bar. Free on Linux, Windows and macOS.</p>
               <a href="https://www.buymeacoffee.com/dayvi1990T" target="_blank">
                 <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" class="h-10" />
               </a>
@@ -30,6 +30,8 @@ export const MainLayout = (props: Props) => {
               <div class="flex flex-col gap-1.5">
                 <a href="https://github.com/dayvster/zenkai" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">GitHub</a>
                 <a href="https://github.com/dayvster/zenkai/releases" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">Releases</a>
+                <a href="/faq" class="text-xs text-muted hover:text-primary transition-colors">FAQ</a>
+                <a href="/switching" class="text-xs text-muted hover:text-primary transition-colors">Switching guide</a>
                 <a href="https://github.com/dayvster/zenkai/blob/main/CONTRIBUTING.md" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">Contributing</a>
                 <a href="https://github.com/dayvster/zenkai/blob/main/LICENCE.md" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">License</a>
                 <a href="https://dayvster.com" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">dayvster.com</a>

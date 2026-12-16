@@ -1,0 +1,14 @@
+{
+  "name": "Zenkai",
+  "short_name": "Zenkai",
+  "description": "A fast, keyboard-driven app launcher and window switcher for Linux, Windows and macOS.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

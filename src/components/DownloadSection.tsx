@@ -42,7 +42,7 @@ const platforms: { name: string; kinds: Kind[]; fallback: string }[] = [
   },
   {
     name: "Windows",
-    fallback: "No Windows build in the latest release yet. Build it with zig build deploy-windows.",
+    fallback: "The latest release has no Windows build; v1.4 has one on the releases page, or build it with zig build deploy-windows.",
     kinds: [
       { label: "Windows", note: "Portable build", match: /(windows|win64|win32).*\.(zip|exe|msi)$|\.(exe|msi)$/i },
     ],
@@ -100,19 +100,19 @@ export const DownloadSection = () => {
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <Card class="p-5 flex flex-col gap-2">
                 <p class="font-bold text-white">Linux</p>
-                <p class="text-sm text-fg">AppImage, .deb, Arch package and tarball, for 64-bit and 32-bit.</p>
+                <p class="text-sm text-fg">AppImage, .deb, Arch package and tarball, for 64-bit x86.</p>
                 <a href={`${RELEASES}/latest`} target="_blank" class="mt-auto text-sm font-semibold text-primary hover:underline">
                   Latest release on GitHub →
                 </a>
               </Card>
               <Card class="p-5 flex flex-col gap-2">
                 <p class="font-bold text-white">Windows</p>
-                <p class="text-sm text-fg">Build with zig build deploy-windows for a self-contained folder.</p>
+                <p class="text-sm text-fg">A portable zip on the releases page, or build it with zig build deploy-windows.</p>
                 <a href="/docs/installation" class="mt-auto text-sm font-semibold text-primary hover:underline">Install guide →</a>
               </Card>
               <Card class="p-5 flex flex-col gap-2">
                 <p class="font-bold text-white">macOS</p>
-                <p class="text-sm text-fg">Build from source with Zig and Qt 6.</p>
+                <p class="text-sm text-fg">An app bundle for Apple Silicon, or build from source with Zig and Qt 6.</p>
                 <a href="/docs/installation" class="mt-auto text-sm font-semibold text-primary hover:underline">Install guide →</a>
               </Card>
             </div>
