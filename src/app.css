@@ -131,3 +131,15 @@ html {
   .zk-pop, .zk-rise { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* FAQ answers ease in when a question opens. */
+details.faq[open] .faq-answer {
+  animation: faq-open 0.25s ease-out;
+}
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.faq[open] .faq-answer { animation: none; }
+}

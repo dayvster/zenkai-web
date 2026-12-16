@@ -21,7 +21,7 @@ export default function Faq() {
           },
         ]}
       />
-      <div class="px-4 sm:px-6 py-12 sm:py-20 max-w-3xl mx-auto w-full">
+      <div class="px-4 sm:px-6 py-12 sm:py-20 max-w-5xl mx-auto w-full">
         <div class="text-center mb-12">
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4">
             Questions <span class="text-primary">people ask</span>
@@ -37,7 +37,7 @@ export default function Faq() {
 
         <FaqSection />
 
-        <Card class="mt-14 flex flex-col gap-4 py-10 px-6 text-center">
+        <Card class="mt-16 lg:ml-[248px] flex flex-col gap-4 py-10 px-6 text-center">
           <h2 class="text-2xl text-white font-bold">Still wondering?</h2>
           <p class="max-w-lg mx-auto text-muted">
             Ask on GitHub, see how Zenkai compares to the launcher you use now, or check what's coming next.
