@@ -15,6 +15,7 @@ export default createHandler(() => (
           <meta name="theme-color" content="#0b0e14" />
           <meta name="color-scheme" content="dark" />
           <meta name="author" content="dayvster" />
+          <meta name="google-site-verification" content="tuUedJ_Dg1sZEGxFUSJn_6qoAQHTjF_atXyEMm_MlCE" />
           <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
           <meta property="og:site_name" content="Zenkai" />
           <meta property="og:locale" content="en_US" />
