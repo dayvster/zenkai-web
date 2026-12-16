@@ -25,8 +25,8 @@ export const launchers: Launcher[] = [
     pitch: "The same actions-on-everything idea, free in full, open source and on Linux too.",
     love: [
       "Everything is free: no Pro plan, no account, no sign-in.",
-      "Ctrl+K opens the actions for any result, just like ⌘K.",
-      "The same launcher on Linux, so every machine you own feels the same.",
+      "The same shortcut you already know: ⌘K on macOS and Ctrl+K on Windows and Linux open the actions for any result, just like in Raycast.",
+      "Raycast has no Linux version; Zenkai does. If you use Linux alongside Windows or macOS, you get the same launcher on all three, with the same shortcuts, themes and plugins.",
       "Open source under GPL-3.0. A plugin is a folder with a Lua file: no Node.js, no build step.",
       "Window switching and snapping live in the same search bar.",
     ],
@@ -36,7 +36,7 @@ export const launchers: Launcher[] = [
       "Snippets copy their text rather than typing it into other apps, and clipboard history is Linux-only for now.",
       "On macOS Zenkai is a Qt app rather than a native one, built for Apple Silicon and not notarized yet.",
     ],
-    tip: "⌘K in Raycast is Ctrl+K in Zenkai, and quicklinks work the same way: type link: and your keyword.",
+    tip: "Your muscle memory carries over: ⌘K on a Mac (Ctrl+K on Windows and Linux) opens the actions, and quicklinks work the same way: type link: and your keyword.",
   },
   {
     id: "alfred",
@@ -63,7 +63,7 @@ export const launchers: Launcher[] = [
     pitch: "Keep the ⌘Space habit and add window snapping, file previews, themes and plugins.",
     love: [
       "Jump to any open window and snap it to a half, maximize it or send it to the next display.",
-      "Actions on every result: rename, copy a path, reveal in Finder, snap a window.",
+      "⌘K on any result for its actions: rename, copy a path, reveal in Finder, snap a window.",
       "Files preview next to the results as you move through them.",
       "65+ themes, Lua plugins, and the same launcher on Linux and Windows.",
     ],

@@ -19,7 +19,7 @@ const reasons = [
   {
     icon: Keyboard,
     title: "Actions on every result",
-    desc: "Press Ctrl+K on anything: snap a window to the left half, rename a file, copy its path, open your browser in a private window. The idea that made Raycast famous, on Linux and Windows too.",
+    desc: "Press Ctrl+K (⌘K on a Mac) on anything: snap a window to the left half, rename a file, copy its path, open your browser in a private window. The idea that made Raycast famous, on Linux and Windows too.",
     proof: "Ctrl+K → Left Half",
   },
   {
