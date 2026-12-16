@@ -24,6 +24,9 @@ export const Readybar = (props: Props) => {
         </Button>
       </a>
       </div>
+      <p class="text-center text-sm text-muted">
+        Questions first? <a href="/faq" class="text-primary hover:underline">Read the FAQ</a>
+      </p>
     </Card>
   </>
 }

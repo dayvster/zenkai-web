@@ -30,6 +30,11 @@ export const NavItems: NavItem[] = [
     href: "/roadmap",
     icon: "roadmap",
   },
+  {
+    label: "FAQ",
+    href: "/faq",
+    icon: "faq",
+  },
 ];
 
 
@@ -44,8 +49,9 @@ export const Navi = () => {
         <img src="/imgs/logo.png" alt="Zenkai Logo" class="max-h-6" />
       </a>
       {NavItems.map((item) => {
-        // The logo already links home, so Home makes room for the other links on phones.
-        const hideOnPhones = item.href === "/" ? "hidden sm:inline" : "";
+        // The logo already links home, and the FAQ is in the footer, so both make room for the
+        // other links on phones.
+        const hideOnPhones = item.href === "/" || item.href === "/faq" ? "hidden sm:inline" : "";
         return <a href={item.href} class={`text-fg hover:text-primary transition-colors whitespace-nowrap ${hideOnPhones}`}>{item.label}</a>
       })}
     </div>

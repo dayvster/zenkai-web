@@ -30,6 +30,8 @@ export const MainLayout = (props: Props) => {
               <div class="flex flex-col gap-1.5">
                 <a href="https://github.com/dayvster/zenkai" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">GitHub</a>
                 <a href="https://github.com/dayvster/zenkai/releases" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">Releases</a>
+                <a href="/faq" class="text-xs text-muted hover:text-primary transition-colors">FAQ</a>
+                <a href="/switching" class="text-xs text-muted hover:text-primary transition-colors">Switching guide</a>
                 <a href="https://github.com/dayvster/zenkai/blob/main/CONTRIBUTING.md" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">Contributing</a>
                 <a href="https://github.com/dayvster/zenkai/blob/main/LICENCE.md" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">License</a>
                 <a href="https://dayvster.com" target="_blank" class="text-xs text-muted hover:text-primary transition-colors">dayvster.com</a>

@@ -16,7 +16,6 @@ import { Readybar } from "~/components/readybar";
 import { DownloadSection } from "~/components/DownloadSection";
 import { ScreenshotTabs } from "~/components/ScreenshotTabs";
 import Seo, { SITE_URL } from "~/components/Seo";
-import { FaqSection, faqJsonLd } from "~/components/FaqSection";
 import { WhyZenkai } from "~/components/WhyZenkai";
 
 const buildCmd = `git clone https://github.com/dayvster/zenkai
@@ -95,7 +94,7 @@ export default function Home() {
     <MainLayout>
       <Seo
         description="Free, open source app launcher and window switcher for Linux, Windows and macOS. Launch apps, switch windows on Wayland and find files from one search bar."
-        jsonLd={[websiteJsonLd, softwareJsonLd, faqJsonLd]}
+        jsonLd={[websiteJsonLd, softwareJsonLd]}
       />
       <section class="flex flex-col lg:flex-row gap-10 lg:gap-14 items-center mt-6 sm:mt-16 px-4 sm:px-6">
         <div class="flex flex-col gap-5 w-full items-center lg:items-start text-center lg:text-left">
@@ -228,10 +227,6 @@ export default function Home() {
 
       <section class="mt-16 sm:mt-32 px-4 sm:px-6">
         <CliFlags />
-      </section>
-
-      <section class="mt-16 sm:mt-32 px-4 sm:px-6">
-        <FaqSection />
       </section>
 
       <section class="mt-16 sm:mt-32 px-4 sm:px-6">
