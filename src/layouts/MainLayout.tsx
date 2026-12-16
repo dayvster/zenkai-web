@@ -20,7 +20,7 @@ export const MainLayout = (props: Props) => {
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12">
             <div>
               <p class="text-sm font-bold text-white mb-3">Zenkai</p>
-              <p class="text-xs text-muted leading-relaxed mb-4">A fast launcher and window switcher for Linux, macOS and Windows. Written in Zig with Qt6.</p>
+              <p class="text-xs text-muted leading-relaxed mb-4">Your whole desktop from the keyboard: apps, windows, files and browser tabs in one search bar. Free on Linux, Windows and macOS.</p>
               <a href="https://www.buymeacoffee.com/dayvi1990T" target="_blank">
                 <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" class="h-10" />
               </a>

@@ -399,8 +399,8 @@ export default function Features() {
             Everything <span class="text-primary">Zenkai</span>
           </h1>
           <p class="text-fg text-lg max-w-2xl mx-auto">
-            A fast launcher, window switcher and file browser for Linux, macOS and Windows, built with Zig and Qt6.
-            Here is everything it can do.
+            Apps, windows, files, browser tabs, math and your own plugins, all from one search bar on Linux, Windows and
+            macOS. Here is everything it can do.
           </p>
         </div>
 

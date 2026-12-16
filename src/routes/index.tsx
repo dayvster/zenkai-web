@@ -17,15 +17,17 @@ import { DownloadSection } from "~/components/DownloadSection";
 import { ScreenshotTabs } from "~/components/ScreenshotTabs";
 import Seo, { SITE_URL } from "~/components/Seo";
 import { FaqSection, faqJsonLd } from "~/components/FaqSection";
+import { WhyZenkai } from "~/components/WhyZenkai";
 
 const buildCmd = `git clone https://github.com/dayvster/zenkai
 cd zenkai
 zig build`;
 
 const proofPoints = [
-  { strong: "Window switching that works on Wayland:", rest: "KDE Plasma, Hyprland and Sway, plus X11, Windows and macOS." },
-  { strong: "Actions on every result:", rest: "Ctrl+K to snap a window, rename a file or copy a path." },
-  { strong: "About 30 ms to first paint,", rest: "and around 34 MB of memory of its own." },
+  { strong: "Switch and snap windows, even on Wayland:", rest: "KDE Plasma, Hyprland, Sway, X11, Windows and macOS." },
+  { strong: "Ctrl+K on any result", rest: "to snap a window, rename a file, copy a path or open a private window." },
+  { strong: "Your apps, windows, files, browser tabs and math", rest: "in one search bar, on every OS you use." },
+  { strong: "Free, open source, no account:", rest: "every feature included, nothing to sign up for." },
 ];
 
 const dependencies = [
@@ -41,7 +43,7 @@ const softwareJsonLd = {
   "@type": "SoftwareApplication",
   name: "Zenkai",
   alternateName: "Zenkai Launcher",
-  description: "A fast, keyboard-driven app launcher and window switcher for Linux, Windows and macOS, built with Zig and Qt6.",
+  description: "A free, keyboard-driven app launcher and window switcher for Linux, Windows and macOS. Apps, windows (even on Wayland), files and browser tabs in one search bar, with actions on every result.",
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/og-image.png`,
   screenshot: [
@@ -107,8 +109,9 @@ export default function Home() {
             <span class="text-primary">one keystroke away.</span>
           </h1>
           <p class="max-w-[560px] text-base sm:text-lg text-fg leading-relaxed">
-            Zenkai is a fast, keyboard-first launcher. Open apps, jump between windows, browse and preview files,
-            calculate and convert, all from one search bar. Native code, no Electron, nothing running in the background.
+            Zenkai is the launcher that runs your whole desktop from the keyboard. Open apps, jump to any window and snap
+            it into place, find and preview files, pull up a browser tab, do the math. It's on screen in about 30 ms, on
+            Linux, Windows and macOS.
           </p>
 
           <ul class="flex flex-col gap-2 text-sm text-left">
@@ -155,6 +158,10 @@ export default function Home() {
         <div class="w-full sm:w-[560px] lg:w-[600px] xl:w-[640px] shrink-0">
           <HeroDemo />
         </div>
+      </section>
+
+      <section class="mt-16 sm:mt-32 px-4 sm:px-6">
+        <WhyZenkai />
       </section>
 
       <section class="mt-16 sm:mt-32 px-4 sm:px-6 flex flex-col gap-3 sm:gap-8">
