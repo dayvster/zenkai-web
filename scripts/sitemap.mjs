@@ -33,7 +33,7 @@ const paths = readdirSync(out, { recursive: true })
 
 // Hints for crawlers: the home page matters most, then the docs landing and features.
 const priority = (path) =>
-  path === "/" ? "1.0" : ["/features/", "/docs/", "/docs/installation/", "/roadmap/"].includes(path) ? "0.8" : "0.6";
+  path === "/" ? "1.0" : ["/features/", "/docs/", "/docs/installation/", "/roadmap/", "/switching/"].includes(path) ? "0.8" : "0.6";
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

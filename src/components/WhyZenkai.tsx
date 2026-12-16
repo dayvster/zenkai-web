@@ -31,7 +31,7 @@ const reasons = [
   {
     icon: Code,
     title: "Your browser, without the browser",
-    desc: "Jump to an open tab, dig up a page from your history or open a bookmark, in Firefox, Chrome, Brave, Edge and Vivaldi.",
+    desc: "Jump to an open tab, dig up a page from your history or open a bookmark, in Firefox, Chrome, Brave, Edge and Vivaldi. On Linux for now, through a small browser extension.",
     proof: "tab: github",
   },
   {

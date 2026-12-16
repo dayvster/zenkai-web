@@ -47,13 +47,22 @@ export const FaqSection = () => (
   <div>
     <span class="text-xs font-semibold uppercase tracking-widest text-primary-100">FAQ</span>
     <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 mb-8">Questions people ask</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+    {/* <details> keeps every answer in the HTML for search engines while it's collapsed. */}
+    <div class="max-w-3xl flex flex-col gap-3">
       <For each={faqs}>
         {(f) => (
-          <div>
-            <h3 class="text-white font-bold mb-1.5">{f.q}</h3>
-            <p class="text-sm text-fg leading-relaxed">{f.a}</p>
-          </div>
+          <details class="group rounded-lg border border-border-primary-muted open:border-primary/60 transition-colors">
+            <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-4 px-5 py-4 text-white font-bold hover:text-primary transition-colors">
+              <h3>{f.q}</h3>
+              <span
+                class="shrink-0 w-6 h-6 rounded-full border border-border-100 flex items-center justify-center text-primary transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="px-5 pb-5 -mt-1 text-sm text-fg leading-relaxed">{f.a}</p>
+          </details>
         )}
       </For>
     </div>
