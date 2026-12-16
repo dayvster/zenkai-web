@@ -19,8 +19,18 @@ type Section = {
 
 const roadmap: Section[] = [
   {
-    section: "Next release",
-    intro: "Done and merged since v1.7, and part of the next release. Build from source to try it today.",
+    section: "In progress",
+    items: [
+      {
+        title: "Performance pass",
+        desc: "Faster startup, faster search and less memory.",
+        status: "in-progress",
+      },
+    ],
+  },
+  {
+    section: "v1.8",
+    intro: "The latest release: download it from the home page or install it from the AUR.",
     items: [
       {
         title: "System commands",
@@ -29,7 +39,7 @@ const roadmap: Section[] = [
       },
       {
         title: "Paste from clipboard history",
-        desc: "Enter on a clip: entry pastes it straight into the window you came from. Uses SendInput on Windows, CGEventPost on macOS, and wtype, ydotool or xdotool on Linux.",
+        desc: "Enter on a clip: entry pastes it straight into the window you came from. Uses wtype, ydotool or xdotool, whichever fits your desktop.",
         status: "done",
       },
       {
@@ -90,18 +100,7 @@ const roadmap: Section[] = [
     ],
   },
   {
-    section: "In progress",
-    items: [
-      {
-        title: "Performance pass",
-        desc: "Faster startup, faster search and less memory.",
-        status: "in-progress",
-      },
-    ],
-  },
-  {
     section: "v1.7",
-    intro: "The latest release: download it from the home page or install it from the AUR.",
     items: [
       {
         title: "Optional background service with a toggle command",

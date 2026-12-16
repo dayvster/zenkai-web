@@ -7,7 +7,7 @@ import { Table, Th, Td, TdDesc } from "~/components/Table";
 
 Zenkai can be extended with **Lua 5.4** scripts. Put a folder with a `manifest.json` and a `main.lua` into one of the plugin directories and Zenkai picks it up automatically.
 
-New to this? Start with the step-by-step [Your First Plugin](/docs/first-plugin) tutorial.
+New to this? Start with the step-by-step [Your First Plugin](/docs/first-plugin) tutorial. To open your own screens (lists, detail pages, grids and forms), see [Plugin Views](/docs/plugin-views). To install someone else's plugin, see [Installing Plugins](/docs/installing-plugins).
 
 ## Directory structure
 
@@ -280,6 +280,14 @@ Everything is on the global `api` table.
     <Td>`api.log(message)`</Td>
     <TdDesc>Write to the debug log (visible with `--debug` or `--verbose`). `print()` goes there too.</TdDesc>
   </tr>
+  <tr>
+    <Td>`api.now()`</Td>
+    <TdDesc>Unix time in milliseconds. The sandbox has no `os`, so use this for timestamps.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`api.open_settings()`</Td>
+    <TdDesc>Open the [settings window](/docs/settings) in a new process. Returns `true` when it started.</TdDesc>
+  </tr>
 </Table>
 
 `api.http_get` responses are cached until exit, capped at 64 KiB each and 32 different URLs per session, with a five-second timeout. TLS certificates are checked by Qt.
@@ -373,7 +381,14 @@ Plugins run in a restricted Lua environment. These globals are removed:
 
 `string`, `table`, `math`, `utf8`, `coroutine`, `pcall` and `xpcall` are all available.
 
-Each hook call may run at most **50,000 Lua instructions**. A plugin that goes over is stopped with `"plugin exceeded instruction limit"`, so a runaway loop can't freeze Zenkai.
+### Limits
+
+Each hook call, and loading `main.lua`, runs under limits so one plugin can't freeze the launcher:
+
+- **50,000 Lua instructions per hook call**, and 2,000,000 while `main.lua` loads. A plugin that goes over is stopped with `"plugin exceeded instruction limit"`. `pcall`, `xpcall` and coroutines can't catch their way past it: once the limit is hit, the hook call ends.
+- **Calls into Zenkai per hook call:** 8 `api.exec` or `api.run`, 8 `api.http_get`, 64 file calls (`path_info`, `read_dir` and other reads), 8 calls that open things or change the clipboard or files, and 2,048 of everything else. A call past its limit raises an error.
+- **All `api.run` calls in one hook call share 2 seconds.** Once that's spent, `api.run` returns `nil`.
+- `setmetatable` refuses a `__gc` field, because Lua runs finalizers outside the limit.
 
 ## Example: a word counter
 
@@ -408,7 +423,7 @@ function on_action(result_id, action_id)
 end
 ```
 
-For bigger examples, read the bundled plugins in `external/plugins/`: `calculator`, `files`, `quicklinks`, `snippets` and `url`.
+For bigger examples, read the bundled plugins in `external/plugins/`: `calculator`, `devtoolbox`, `files`, `quicklinks`, `snippets` and `url`. `examples/plugins/showcase` uses every [view type](/docs/plugin-views).
 
 ## Loading plugins
 

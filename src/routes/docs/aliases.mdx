@@ -1,0 +1,61 @@
+import DocsLayout from "~/layouts/DocsLayout";
+import { Table, Th, Td, TdDesc } from "~/components/Table";
+
+<DocsLayout>
+
+# Aliases and Favourites
+
+Pin the things you open most so they're waiting when Zenkai opens, and give them short words so one or two keys finds them.
+
+## From the actions menu
+
+Select an app or a [system command](/docs/system-commands), press **Ctrl+K** and pick:
+
+- **Add to Favourites** or **Remove from Favourites**
+- **Add Alias** or **Change Alias**
+
+**Favourites** come first when the search is empty, in the order you added them.
+
+**An alias is one word.** Type it and its target is the first result, so `ff` then Enter opens Firefox.
+
+## shortcuts.conf
+
+Both are kept in `shortcuts.conf`, next to `zenkai.conf`: `~/.config/zenkai/shortcuts.conf`, or `%APPDATA%\zenkai\shortcuts.conf` on Windows. You can edit it by hand, which is also how you make aliases for things the actions menu doesn't offer, like a search prefix or a shell command:
+
+```
+alias ff = app:Firefox
+alias c = query:clip:
+alias pw = run:systemctl --user restart pipewire
+favourite app:Firefox
+favourite system:lock
+```
+
+Each line is `alias WORD = TARGET` or `favourite TARGET`. A target is one of:
+
+<Table>
+  <tr>
+    <Th>Target</Th>
+    <Th>What it does</Th>
+  </tr>
+  <tr>
+    <Td>`app:NAME`</Td>
+    <TdDesc>Launches the app shown under that name.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`system:NAME`</Td>
+    <TdDesc>Runs `lock`, `sleep`, `log_out`, `restart`, `shut_down` or `empty_trash`.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`query:TEXT`</Td>
+    <TdDesc>Puts the text in the search bar, such as a plugin's prefix.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`run:COMMAND`</Td>
+    <TdDesc>Runs a shell command.</TdDesc>
+  </tr>
+</Table>
+
+- An app that's no longer installed is skipped instead of showing as a broken row.
+- Zenkai rewrites the file when you change something from the actions menu, so comments you add by hand aren't kept.
+
+</DocsLayout>

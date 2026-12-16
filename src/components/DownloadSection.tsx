@@ -42,7 +42,7 @@ const platforms: { name: string; kinds: Kind[]; fallback: string }[] = [
   },
   {
     name: "Windows",
-    fallback: "The latest release has no Windows build; v1.4 has one on the releases page, or build it with zig build deploy-windows.",
+    fallback: "No Windows build in the latest release yet. Check the releases page, or build it with zig build deploy-windows.",
     kinds: [
       { label: "Windows", note: "Portable build", match: /(windows|win64|win32).*\.(zip|exe|msi)$|\.(exe|msi)$/i },
     ],

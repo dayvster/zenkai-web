@@ -89,7 +89,6 @@ export const launchers: Launcher[] = [
     ],
     miss: [
       "Command Palette is **Microsoft's own, actively developed** launcher, with C# extensions and **Windows Search** behind it.",
-      "The latest release, v1.7, **has no Windows build**. v1.4 has one, and **the next release brings it back**.",
       "**Clipboard history and the background service are Linux-only** for now, so on Windows Zenkai starts fresh on each hotkey (in about 30 ms).",
     ],
     tip: "**Zenkai finds your apps through Start Menu shortcuts** like Run does, and **zenkai.exe --run** gives you its version of the Run box.",
@@ -108,7 +107,6 @@ export const launchers: Launcher[] = [
     miss: [
       "Flow's **plugin store is big and active**, and its **Everything integration** searches your whole disk instantly.",
       "Zenkai walks folders as you type; **indexed file search is on the roadmap**.",
-      "**Windows builds come back with the next release** (v1.4 has one today).",
     ],
     tip: "**Flow's action keywords are Zenkai's prefixes:** win: for windows, file: for files, and your own in any Lua plugin's manifest.",
   },

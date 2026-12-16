@@ -11,7 +11,9 @@ The background service is available on Linux for now.
 
 ## Turning it on
 
-Start the service once per session, then point your hotkey at `zenkai --toggle` instead of `zenkai`:
+**The easy way:** switch on **Keep running in the background** on the Behaviour page of the [settings window](/docs/settings), or set `background_service = true` in `zenkai.conf`. Plain `zenkai` then hands off to the service, and starts it if it isn't running yet, so your existing hotkey keeps working and nothing needs adding to autostart. Turning the switch off stops the service again.
+
+**By hand:** start the service once per session, then point your hotkey at `zenkai --toggle` instead of `zenkai`:
 
 ```bash
 zenkai --service                     # start it, from your session's autostart
@@ -72,11 +74,11 @@ While the service runs, it keeps a history of the text you copy. Type `clip:` to
   </tr>
   <tr>
     <Td>Enter</Td>
-    <TdDesc>Copy the entry back to the clipboard and close</TdDesc>
+    <TdDesc>Paste the entry straight into the window you came from</TdDesc>
   </tr>
   <tr>
     <Td>Ctrl+K</Td>
-    <TdDesc>Copy, Pin or Unpin, Delete, or Clear History (pinned entries stay)</TdDesc>
+    <TdDesc>Copy without pasting, Pin or Unpin, Delete, or Clear History (pinned entries stay)</TdDesc>
   </tr>
 </Table>
 
@@ -86,6 +88,16 @@ Pinned entries are listed first, then everything else, newest first. Copying som
 
 - **Wayland:** `wl-paste` from wl-clipboard, and a compositor with the data-control protocol: Hyprland, Sway and KDE Plasma have it, GNOME doesn't.
 - **X11:** nothing extra.
+
+### Pasting
+
+Pasting presses Ctrl+V in the window you came from, which needs a tool that can press keys there. Zenkai looks at what's running and what's installed, not at your distribution:
+
+- **Hyprland, Sway, niri and other wlroots compositors:** `wtype`
+- **GNOME and KDE Plasma on Wayland:** `ydotool`, with `ydotoold` running
+- **X11:** `xdotool` or `ydotool`
+
+Without one of these, Enter copies the entry back to the clipboard instead, so you paste it yourself. Terminals that paste with Ctrl+Shift+V get a plain Ctrl+V.
 
 ### Privacy
 

@@ -66,7 +66,25 @@ Everything shares one search bar. Plain text searches your apps; a prefix or a r
     <Td>`github.com`</Td>
     <TdDesc>Offer to open the URL in your default browser.</TdDesc>
   </tr>
+  <tr>
+    <Td>`clip:`</Td>
+    <TdDesc>Search your clipboard history. Enter pastes the entry. Linux, with the [background service](/docs/background-service).</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: b64 hello`</Td>
+    <TdDesc>Developer tools: Base64, URL encoding, UUIDs, timestamps, colours, case, JSON and hashes.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`lock`</Td>
+    <TdDesc>Lock the screen. Also sleep, log out, restart, shut down and empty trash. See [System Commands](/docs/system-commands).</TdDesc>
+  </tr>
+  <tr>
+    <Td>`settings`</Td>
+    <TdDesc>Open the [settings window](/docs/settings).</TdDesc>
+  </tr>
 </Table>
+
+When nothing matches, the last row offers to search the web for what you typed.
 
 Prefixes are case-insensitive. The tools behind them are covered in [Built-in Tools](/docs/built-in-tools).
 
@@ -105,7 +123,8 @@ The same binary can start in a few different modes:
 
 Press **Ctrl+K** on any result to open a searchable menu of things you can do with it. Type to filter, use Up/Down to pick one and Enter to run it.
 
-- **Apps:** Copy Name, Copy Launch Command, plus New Window and New Private Window for browsers
+- **Apps:** Copy Name, Copy Launch Command, Add to Favourites, Add Alias, plus New Window and New Private Window for browsers
+- **System commands:** Add to Favourites, Add Alias
 - **Windows:** Switch to Window, Copy Window Title, Left/Right/Top/Bottom Half, Maximize, Center Window, Move to Next Display
 - **Files and folders:** Open, Reveal in File Manager, Copy Path, New File, New Folder, Rename, Move to Trash
 - **URLs and quicklinks:** Copy URL
@@ -113,6 +132,8 @@ Press **Ctrl+K** on any result to open a searchable menu of things you can do wi
 - **Calculator:** Copy Result, Copy Expression
 
 The bottom bar shows the main actions too. Hide it with `--no-bottom-bar`; Ctrl+K still works.
+
+Favourites sit at the top of an empty search, and an alias is a short word that brings its target to the top. See [Aliases and Favourites](/docs/aliases). On macOS the menu is **⌘K**.
 
 ## More examples
 

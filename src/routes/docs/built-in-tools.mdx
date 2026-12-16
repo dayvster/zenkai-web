@@ -110,6 +110,65 @@ Type `:` and a name or keyword, or `emoji:` if you prefer, to search 1,898 emoji
 
 Names and keywords come from Unicode Emoji 15.1. Skin-tone variants aren't listed.
 
+## Developer toolbox
+
+Type `dev:` to list the tools, or `dev: <tool> <input>` to use one. Enter copies a result and keeps Zenkai open. On a listed tool, Enter fills in its prefix.
+
+<Table>
+  <tr>
+    <Th>Query</Th>
+    <Th>Results</Th>
+  </tr>
+  <tr>
+    <Td>`dev: b64 hello`</Td>
+    <TdDesc>Base64 encoding. Valid Base64 input is decoded too.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: url a b&c`</Td>
+    <TdDesc>Percent-encoding. `%XX` input is decoded too.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: uuid`</Td>
+    <TdDesc>Three random v4 UUIDs (from `math.random`, so not for secrets).</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: ts 1700000000`</Td>
+    <TdDesc>ISO 8601 UTC date, Unix seconds and milliseconds. Also takes a date like `2023-11-14 22:13`, or nothing for now.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: color #ff8800`</Td>
+    <TdDesc>Hex, RGB and HSL. Also takes `rgb(255, 136, 0)` or `hsl(32, 100%, 50%)`.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: case helloWorld`</Td>
+    <TdDesc>snake_case, camelCase, PascalCase, kebab-case, CONSTANT_CASE, Title Case, upper and lower case, and the length.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: json {"a":1}`</Td>
+    <TdDesc>Validates, then minifies or pretty-prints with 2 spaces, keeping key order.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`dev: hash hello`</Td>
+    <TdDesc>SHA-256, SHA-1 and MD5 of the text.</TdDesc>
+  </tr>
+</Table>
+
+Plugins run under a time limit, so inputs are capped: hashes take up to 119 bytes, Base64 1,000 bytes, URL and case 2,000 bytes, and JSON 500 tokens. Longer input shows a message instead of a result.
+
+## Web search fallback
+
+When nothing matches, the last row offers to search the web for what you typed. Pick the engine on the Behaviour page of the [settings window](/docs/settings), or in `zenkai.conf`:
+
+```ini
+search_engine = "kagi"
+```
+
+The choices are `duckduckgo` (the default), `google`, `bing`, `brave`, `startpage`, `kagi` and `ecosia`. Any other `http(s)` URL with `%s` where the search goes works too. Turn the row off with `fallback_search = false`.
+
+## Settings
+
+Type `settings` or `pref` and pick **Zenkai Settings** to open the [settings window](/docs/settings).
+
 ## URL suggestions
 
 Type something that looks like a URL, such as `github.com` or `localhost:3000`, and Zenkai offers to open it in your default browser, shown with that browser's icon. Bare domains open over HTTPS and `localhost` with a port over HTTP. Normal multi-word searches and email addresses are ignored.

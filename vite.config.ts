@@ -4,6 +4,7 @@ import { nitroV2Plugin as nitro } from "@solidjs/vite-plugin-nitro-2";
 
 import { solidStart } from "@solidjs/start/config";
 import mdx from "@mdx-js/rollup";
+import rehypeHeadingIds from "./scripts/rehype-heading-ids.mjs";
 
 export default defineConfig({
   resolve: {
@@ -17,7 +18,8 @@ export default defineConfig({
       ...mdx({
         jsx: true,
         jsxImportSource: "solid-js",
-        providerImportSource: "solid-mdx"
+        providerImportSource: "solid-mdx",
+        rehypePlugins: [rehypeHeadingIds]
       }),
       enforce: "pre"
     },
