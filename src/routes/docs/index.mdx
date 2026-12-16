@@ -16,21 +16,23 @@ One search bar finds your apps, switches between open windows, browses and previ
 - **Search your browser** - with the Zenkai Web extension, `tab:` switches to any open tab, `bm:` and `hist:` search bookmarks and history
 - **Browse files** - type a path like `~/Documents`, or `file: report` to search filenames
 - **Preview files** - text, code with syntax colors, images and folder listings with **Ctrl+P**
-- **Act on results** - **Ctrl+K** opens an actions menu: copy paths, rename, move to trash, open a private browser window and more
+- **Act on results** - **Ctrl+K** (⌘K on macOS) opens an actions menu: copy paths, rename, move to trash, open a private browser window, add a favourite or an alias and more
+- **Control your system** - lock, sleep, log out, restart, shut down or empty the trash from the search
+- **Clipboard history** - `clip:` searches what you copied and pastes it back (Linux, with the background service)
 - **Calculate** - scientific math, unit conversions and currency rates
 - **Quicklinks and snippets** - `link:` searches the web or your saved links, `snip:` copies saved text
+- **Developer tools** - `dev:` for Base64, URL encoding, UUIDs, timestamps, colours, JSON and hashes
 - **Emoji** - `:fire` finds any emoji by name or keyword and copies it
 - **Themes** - 65+ built-in themes, or write your own in QSS
-- **Extend** - Lua plugins with hooks for queries, actions and previews
+- **Set it up without a config file** - a settings window with a live preview
+- **Extend** - Lua plugins with hooks for queries, actions and previews, and their own lists, detail pages, grids and forms
 
 ## Where to start
 
-- [Installation](/docs/installation) - build it or grab a release
-- [Usage](/docs/usage) - the search prefixes and launch modes
-- [Keyboard Shortcuts](/docs/shortcuts) - every key binding
-- [Window Switcher](/docs/window-switcher) - platform support and layouts
-- [Browser Extension](/docs/browser) - tabs, bookmarks and history
-- [Writing Plugins](/docs/plugins) - the Lua API
+- **New here:** [Installation](/docs/installation), then [Hotkey Setup](/docs/hotkeys) and [Usage](/docs/usage)
+- **Making it yours:** the [Settings Window](/docs/settings), [Aliases and Favourites](/docs/aliases) and [Themes](/docs/themes)
+- **Looking something up:** [Keyboard Shortcuts](/docs/shortcuts), [CLI Flags](/docs/cli), the [Configuration reference](/docs/configuration) and [Platform Support](/docs/platforms)
+- **Writing a plugin:** [Your First Plugin](/docs/first-plugin), then [Writing Plugins](/docs/plugins) and [Plugin Views](/docs/plugin-views)
 
 ## Tech Stack
 
@@ -57,7 +59,7 @@ One search bar finds your apps, switches between open windows, browses and previ
   </tr>
   <tr>
     <Td>Platforms</Td>
-    <TdDesc>Linux (X11 and Wayland), macOS, Windows</TdDesc>
+    <TdDesc>Linux (X11 and Wayland), macOS, Windows. See [Platform Support](/docs/platforms).</TdDesc>
   </tr>
 </Table>
 

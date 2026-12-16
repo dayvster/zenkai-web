@@ -1,11 +1,13 @@
 import DocsLayout from "~/layouts/DocsLayout";
 import { Table, Th, Td, TdDesc } from "~/components/Table";
+import { SettingReference } from "~/components/Reference";
+import { referenceVersion } from "~/lib/reference";
 
 <DocsLayout>
 
 # Configuration
 
-Zenkai creates a `zenkai.conf` with the defaults the first time it starts. Command-line flags override it.
+Zenkai creates a `zenkai.conf` with the defaults the first time it starts. The [settings window](/docs/settings) edits the same file, and [command-line flags](/docs/cli) override it.
 
 <Table>
   <tr>
@@ -24,47 +26,27 @@ Zenkai creates a `zenkai.conf` with the defaults the first time it starts. Comma
 
 ## zenkai.conf
 
+One `key = value` per line. Text goes in quotes, a list is one quoted, comma-separated string, and `#` starts a comment:
+
 ```ini
-# Window size
-window_width = 600
-window_height = 500
-file_previews = false
-
-# Space around and between the search bar and the list
-layout_margin = 0
-layout_spacing = 0
-
-# Icon size in the list
-icon_size = 32
-
-# Close when Zenkai loses focus
-close_on_focus_out = false
-
-# Transparent backdrop that closes Zenkai when clicked
-show_backdrop = false
-
-# Command that receives copied plugin results (e.g. wl-copy)
-clipboard = ""
-
-# Program that opens URLs from plugins
-url_handler = "xdg-open"
-
-# Animations
-no_animations = false
-animation_interval = 200
-# linear, in-quad, out-quad, in-out-quad, in-cubic, out-cubic,
-# in-out-cubic, out-back, in-out-back
-animation_easing = "out-cubic"
-
-# Bottom bar spacing
-bottom_bar_margin_top = 4
-bottom_bar_margin_bottom = 4
-bottom_bar_margin_left = 8
-bottom_bar_margin_right = 8
-bottom_bar_spacing = 4
+window_width = 700
+window_opacity = 90
+theme = "dracula"
+search_engine = "kagi"
+disabled_plugins = "emoji, quicklinks"
 ```
 
-The theme is chosen with `--theme`. On Windows the default is `native`, which follows your system's light/dark mode and accent color.
+On Windows the default theme is `native`, which follows your system's light/dark mode and accent color.
+
+Every setting Zenkai reads, with its default:
+
+<p class="text-xs text-muted">Generated from Zenkai's source at {referenceVersion}.</p>
+
+<SettingReference />
+
+## Aliases and favourites
+
+Aliases and favourites live in `shortcuts.conf`, next to `zenkai.conf`. You normally add them from the actions menu, but the file is plain text. See [Aliases & Favourites](/docs/aliases).
 
 ## Plugin config files
 

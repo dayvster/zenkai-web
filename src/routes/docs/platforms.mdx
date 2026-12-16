@@ -1,0 +1,126 @@
+import DocsLayout from "~/layouts/DocsLayout";
+import { Table, Th, Td, TdDesc } from "~/components/Table";
+
+<DocsLayout>
+
+# Platform Support
+
+Zenkai runs on **Linux**, **Windows** and **macOS** from one codebase, and most of it works the same everywhere. This page lists the parts that don't, as of v1.8.
+
+## Features
+
+<Table>
+  <tr>
+    <Th>Feature</Th>
+    <Th>Linux</Th>
+    <Th>Windows</Th>
+    <Th>macOS</Th>
+  </tr>
+  <tr>
+    <TdDesc>App search and launch</TdDesc>
+    <TdDesc>Yes (.desktop files)</TdDesc>
+    <TdDesc>Yes (Start Menu shortcuts)</TdDesc>
+    <TdDesc>Yes (app bundles)</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>Built-in tools, files and previews, themes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Settings window](/docs/settings)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[System commands](/docs/system-commands)</TdDesc>
+    <TdDesc>Yes, with your desktop's tools</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes (Finder asks once for Automation permission)</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Aliases and favourites](/docs/aliases)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Window switcher](/docs/window-switcher) and snapping</TdDesc>
+    <TdDesc>KDE Plasma 6, Hyprland, Sway and X11. Not GNOME on Wayland.</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes (needs Accessibility access)</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Background service](/docs/background-service)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>No</TdDesc>
+    <TdDesc>No</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Clipboard history](/docs/background-service#clipboard-history) and paste</TdDesc>
+    <TdDesc>Yes, with the background service. Wayland needs data-control (not GNOME).</TdDesc>
+    <TdDesc>No</TdDesc>
+    <TdDesc>No</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[Browser tabs, bookmarks and history](/docs/browser)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>No</TdDesc>
+    <TdDesc>No</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>Run mode (`--run`, `run:`)</TdDesc>
+    <TdDesc>No</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>No</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>Desktop palette</TdDesc>
+    <TdDesc>Hyprland (`hypr`)</TdDesc>
+    <TdDesc>No</TdDesc>
+    <TdDesc>Yes (`os`, `mac`)</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>[dmenu mode](/docs/cli#dmenu-mode)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Not tested yet</TdDesc>
+    <TdDesc>Yes</TdDesc>
+  </tr>
+  <tr>
+    <TdDesc>Lua plugins, [plugin views](/docs/plugin-views), [installing plugins](/docs/installing-plugins)</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+    <TdDesc>Yes</TdDesc>
+  </tr>
+</Table>
+
+On macOS, the actions menu is **⌘K** and the other Ctrl shortcuts use **⌘** too.
+
+## Downloads
+
+Every [release](https://github.com/dayvster/zenkai/releases) is built for 64-bit systems:
+
+<Table>
+  <tr>
+    <Th>Platform</Th>
+    <Th>Files</Th>
+  </tr>
+  <tr>
+    <Td>Linux x86_64</Td>
+    <TdDesc>AppImage, .deb, Arch package and a tarball. Arch users can also install `zenkai-bin` or `zenkai` from the AUR.</TdDesc>
+  </tr>
+  <tr>
+    <Td>Windows x64</Td>
+    <TdDesc>A zip with `zenkai.exe` and the Qt libraries it needs.</TdDesc>
+  </tr>
+  <tr>
+    <Td>macOS Apple silicon</Td>
+    <TdDesc>A zip with `Zenkai.app`.</TdDesc>
+  </tr>
+</Table>
+
+See [Installation](/docs/installation) for each one.
+
+</DocsLayout>

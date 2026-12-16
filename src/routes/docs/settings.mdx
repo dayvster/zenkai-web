@@ -1,0 +1,56 @@
+import DocsLayout from "~/layouts/DocsLayout";
+import { Table, Th, Td, TdDesc } from "~/components/Table";
+
+<DocsLayout>
+
+# Settings Window
+
+You don't have to edit a config file to set Zenkai up. The settings window covers the options most people change, with a live preview of the launcher as you adjust the look.
+
+Open it in any of these ways:
+
+- Type `settings` (or `pref`) in the launcher and pick **Zenkai Settings**
+- Run `zenkai --settings`
+- From a plugin, call `api.open_settings()`
+
+## Pages
+
+<Table>
+  <tr>
+    <Th>Page</Th>
+    <Th>What's on it</Th>
+  </tr>
+  <tr>
+    <Td>Appearance</Td>
+    <TdDesc>Theme, icon size, window width and height, padding and the gap under the search bar, opacity, corner radius, and the size of the search text and result text. A preview shows the launcher with these values.</TdDesc>
+  </tr>
+  <tr>
+    <Td>Behaviour</Td>
+    <TdDesc>Keep running in the background (Linux), close on focus loss, backdrop, fullscreen, which monitor it opens on, file previews, the web search fallback and its search engine, and [system commands](/docs/system-commands).</TdDesc>
+  </tr>
+  <tr>
+    <Td>Animations</Td>
+    <TdDesc>Turn the open and close animation off, or change its duration and easing curve.</TdDesc>
+  </tr>
+  <tr>
+    <Td>Integrations</Td>
+    <TdDesc>The clipboard command and URL handler that plugins use for links.</TdDesc>
+  </tr>
+  <tr>
+    <Td>Plugins</Td>
+    <TdDesc>Every installed plugin with a checkbox. Unchecked plugins aren't loaded.</TdDesc>
+  </tr>
+</Table>
+
+## Saving
+
+Press **Apply** to save. If you try to close the window with unapplied changes, it asks first. **Restore Defaults** puts every setting on the window back to its default.
+
+- Settings are written to [`zenkai.conf`](/docs/configuration). Only the keys the window shows are rewritten, so your comments and any other lines stay as they are.
+- Changes apply the next time Zenkai opens. With the [background service](/docs/background-service), the service restarts itself the next time it's hidden.
+- [Command-line flags](/docs/cli) still win over the file, so a flag in your hotkey binding overrides what you set here.
+- Unchecked plugins are saved as `disabled_plugins = "name, other"`. You can still load one for a single run with `--plugin=NAME`.
+
+Anything the window doesn't cover, such as the layout or the bottom bar, is in the [configuration reference](/docs/configuration).
+
+</DocsLayout>

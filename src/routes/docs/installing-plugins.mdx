@@ -1,0 +1,78 @@
+import DocsLayout from "~/layouts/DocsLayout";
+
+<DocsLayout>
+
+# Installing Plugins
+
+Zenkai can install plugins from a plugin index with one command. An index is a JSON file that lists plugins, their files and each file's SHA-256 hash.
+
+**There's no public index yet.** The default, `index.json` in the `dayvster/zenkai-plugins` repository, hasn't been published, so for now point Zenkai at an index with `--index`. Until then you can also install a plugin by copying its folder, as described in [Writing Plugins](/docs/plugins#directory-structure).
+
+## Commands
+
+```bash
+zenkai --search [term]      # list plugins in the index
+zenkai --install NAME       # download and install (several names work too)
+zenkai --update             # reinstall installed plugins whose version changed in the index
+zenkai --installed          # list plugins installed this way
+zenkai --uninstall NAME     # remove one
+```
+
+Add `--index=URL` or `--index=path/to/index.json` to any of them to use a different index. Only HTTPS URLs and local files are accepted.
+
+```bash
+zenkai --index=https://example.com/zenkai/index.json --install showcase
+```
+
+On Windows, Zenkai is a GUI program, so PowerShell doesn't wait for it. Add `| Out-Host` to see the output before the prompt comes back:
+
+```powershell
+zenkai --search | Out-Host
+```
+
+## Where plugins go
+
+Plugins are installed into your user plugin folder and load the next time Zenkai opens:
+
+- **Windows:** `%APPDATA%\zenkai\plugins`
+- **Linux and macOS:** `~/.local/share/zenkai/plugins`
+
+`--uninstall` and `--update` only touch plugins that `--install` put there, never one you copied in yourself. To turn a plugin off without removing it, uncheck it in the [settings window](/docs/settings).
+
+## Is it safe?
+
+Nothing is installed unless every file matches the hash in the index and the plugin's `manifest.json` has the right name. **The hashes prove the files are the ones the index lists, not that the code is safe.** Installed plugins run in the same [Lua sandbox](/docs/plugins#sandbox) as the bundled ones, with no `os` or `io` and limits on what they can run, fetch and touch, but only install plugins you trust.
+
+## Publishing an index
+
+An index looks like this. `base` is a folder URL, or a path relative to the index. `platforms` is optional; without it a plugin is offered everywhere.
+
+```json
+{
+  "version": 1,
+  "plugins": [
+    {
+      "name": "showcase",
+      "version": "1.0.0",
+      "description": "Every plugin view",
+      "author": "zenkai",
+      "platforms": ["linux", "windows", "macos"],
+      "base": "plugins/showcase/",
+      "files": [
+        { "path": "manifest.json", "sha256": "a71bd172..." },
+        { "path": "main.lua", "sha256": "a9c238e2..." }
+      ]
+    }
+  ]
+}
+```
+
+You don't have to write it by hand. Put each plugin in `plugins/<name>/` of a repository, then run this from a Zenkai checkout:
+
+```bash
+zig build plugin-index -- <repository folder>
+```
+
+It writes `index.json` with every file's hash, taken from the plugins' manifests.
+
+</DocsLayout>

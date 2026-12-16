@@ -1,0 +1,90 @@
+import DocsLayout from "~/layouts/DocsLayout";
+import { Table, Th, Td, TdDesc } from "~/components/Table";
+
+<DocsLayout>
+
+# System Commands
+
+Lock the screen, sleep, log out, restart, shut down or empty the trash from the same search bar you launch apps from.
+
+## Using them
+
+Type the command's name, or one of its other words:
+
+<Table>
+  <tr>
+    <Th>Command</Th>
+    <Th>You can also type</Th>
+  </tr>
+  <tr>
+    <Td>Lock screen</Td>
+    <TdDesc>`lock`</TdDesc>
+  </tr>
+  <tr>
+    <Td>Sleep</Td>
+    <TdDesc>`suspend`</TdDesc>
+  </tr>
+  <tr>
+    <Td>Log out</Td>
+    <TdDesc>`logout`, `log off`, `sign out`</TdDesc>
+  </tr>
+  <tr>
+    <Td>Restart</Td>
+    <TdDesc>`reboot`</TdDesc>
+  </tr>
+  <tr>
+    <Td>Shut down</Td>
+    <TdDesc>`shutdown`, `power off`, `turn off`</TdDesc>
+  </tr>
+  <tr>
+    <Td>Empty trash</Td>
+    <TdDesc>`trash`, `bin`, `recycle bin` (it's called Empty Recycle Bin on Windows)</TdDesc>
+  </tr>
+</Table>
+
+System commands are listed after your apps, so typing `sh` still puts a shell first.
+
+**Log out, restart, shut down and empty trash ask twice.** The first Enter changes the row to "Press Enter again to ...". Moving off the row or typing anything cancels it. Lock and sleep run straight away.
+
+You can give a command an [alias](/docs/aliases) or make it a favourite, for example `favourite system:lock`.
+
+## Turning them off
+
+Switch off **System commands** on the Behaviour page of the [settings window](/docs/settings), or set this in `zenkai.conf`:
+
+```ini
+system_commands = false
+```
+
+They're also left out in [dmenu mode](/docs/cli#dmenu-mode) and Run mode.
+
+## How each system does it
+
+A command whose tools aren't installed doesn't show up, so you won't see a row that can't work.
+
+<Table>
+  <tr>
+    <Th>Platform</Th>
+    <Th>How</Th>
+  </tr>
+  <tr>
+    <Td>Windows</Td>
+    <TdDesc>Win32 calls: `LockWorkStation`, `SetSuspendState`, `ExitWindowsEx` and `SHEmptyRecycleBinW`. Nothing to install.</TdDesc>
+  </tr>
+  <tr>
+    <Td>macOS</Td>
+    <TdDesc>The menu bar's lock, `pmset sleepnow`, Apple events to `loginwindow` (so there's no 60-second countdown), and Finder for the trash. Finder asks once for Automation permission.</TdDesc>
+  </tr>
+  <tr>
+    <Td>Linux</Td>
+    <TdDesc>Depends on your init system and desktop, not your distribution. See below.</TdDesc>
+  </tr>
+</Table>
+
+### Linux
+
+- **Sleep, restart and shut down** use `systemctl` where systemd runs, and `loginctl` from elogind elsewhere (Void, Artix, Alpine, Gentoo with OpenRC).
+- **Lock and log out** use your desktop's own tool: `hyprlock`, `swaylock`, `i3lock`, `xflock4`, `gnome-session-quit`, KDE's `org.kde.Shutdown` over D-Bus, and so on. Zenkai finds the desktop from the Hyprland, niri, Sway and i3 sockets, then `XDG_CURRENT_DESKTOP`. Lock falls back to `loginctl lock-session`, which GNOME, KDE, hypridle and swayidle all listen to. Log out falls back to ending the logind session.
+- **Empty trash** uses `gio trash --empty` when GLib is installed. Otherwise Zenkai empties the freedesktop trash folders itself, in your home folder and on mounted drives.
+
+</DocsLayout>

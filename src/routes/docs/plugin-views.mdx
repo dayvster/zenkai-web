@@ -1,0 +1,121 @@
+import DocsLayout from "~/layouts/DocsLayout";
+import { Table, Th, Td, TdDesc } from "~/components/Table";
+
+<DocsLayout>
+
+# Plugin Views
+
+A plugin can do more than add rows to the result list. It can open its own screen on top of the launcher: a Markdown page, a filterable list with a detail pane, a grid of tiles, or a form. Plugins that only add results keep working as they are.
+
+## How views work
+
+- Call `api.push_view(view)` from `on_open`, `on_action`, `on_idle` or another view's callback. It isn't allowed from `on_query`.
+- **Esc** goes back one view, and from the first view back to the launcher's list.
+- The search bar filters list and grid views. Its placeholder is the view's `placeholder`, or its `title`.
+- **Ctrl+K** lists the actions of the selected item and of the view, and **Ctrl+1 … Ctrl+0** run them.
+- The view table is copied when it opens. To change what's shown, change your table and call `api.replace_view`.
+
+<Table>
+  <tr>
+    <Th>Function</Th>
+    <Th>Description</Th>
+  </tr>
+  <tr>
+    <Td>`api.push_view(view)`</Td>
+    <TdDesc>Open a view on top.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`api.replace_view(view)`</Td>
+    <TdDesc>Swap this plugin's top view for a new one, for example once data has loaded.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`api.pop_view()`</Td>
+    <TdDesc>Go back one view.</TdDesc>
+  </tr>
+  <tr>
+    <Td>`api.toast(text, style)`</Td>
+    <TdDesc>Show a short message. `style` is `"info"` (default), `"success"` or `"failure"`.</TdDesc>
+  </tr>
+</Table>
+
+A view is a Lua table whose `type` is `"detail"`, `"list"`, `"grid"` or `"form"`. Callbacks are ordinary Lua functions inside it. An action is `{ title = "...", icon = "...", run = function(item) ... end }`.
+
+## Detail
+
+Markdown, with an optional metadata column beside it. Enter runs the first action.
+
+```lua
+api.push_view({
+  type = "detail",
+  markdown = "# Title\n\nSome **Markdown**, tables and `code`.",
+  metadata = { { label = "Size", value = "12 KB" } },
+  actions = { { title = "Copy", icon = "edit-copy", run = function() api.copy_text("...") end } },
+})
+```
+
+## List
+
+Rows with a title, subtitle and icon. `keywords` are searched as well as the title. An item's `detail` is Markdown, shown in a pane beside the list while it's selected. Enter calls the item's `on_select(item)`, or its first action.
+
+```lua
+api.push_view({
+  type = "list",
+  placeholder = "Filter issues",
+  items = {
+    {
+      title = "Fix login", subtitle = "#42", icon = "dialog-warning", keywords = "auth",
+      detail = "# Fix login\n...",
+      on_select = function(item)
+        api.push_view({ type = "detail", markdown = "# " .. item.title })
+      end,
+      actions = { { title = "Copy number", run = function(item) api.copy_text(item.subtitle) end } },
+    },
+  },
+  -- Optional: filter yourself (for example, by calling an API) instead of the built-in filter.
+  -- on_search = function(text) ... api.replace_view(...) end,
+})
+```
+
+## Grid
+
+Tiles in `columns` columns. Each tile shows an `icon`, a `glyph` (an emoji or symbol) or a `color` swatch.
+
+```lua
+api.push_view({
+  type = "grid", columns = 6,
+  items = {
+    { title = "fire", glyph = "🔥", on_select = function() api.copy_text("🔥") end },
+    { title = "Blue", color = "#0090ff" },
+  },
+})
+```
+
+## Form
+
+Fields of type text (the default), `textarea`, `password`, `dropdown` and `checkbox`. Enter submits; in a text area it adds a line, and **Ctrl+Enter** submits from anywhere. Required fields must be filled first. `on_submit` gets a table of the values by field `id`.
+
+```lua
+api.push_view({
+  type = "form", submit = "Create",
+  fields = {
+    { id = "title", label = "Title", required = true, placeholder = "What is it about?" },
+    { id = "body", type = "textarea", label = "Notes" },
+    { id = "token", type = "password", label = "Token" },
+    { id = "folder", type = "dropdown", label = "Folder", value = "work",
+      options = { "personal", { value = "work", title = "Work" } } },
+    { id = "pin", type = "checkbox", label = "Pin", placeholder = "Keep it at the top", value = false },
+  },
+  on_submit = function(values)
+    api.toast("Created " .. values.title, "success")
+    api.pop_view()
+  end,
+})
+```
+
+A form is also how a command asks for arguments: a result whose `on_open` pushes a small form collects its inputs before it runs.
+
+## A working example
+
+The [showcase plugin](https://github.com/dayvster/zenkai/tree/main/examples/plugins/showcase) uses every view type. Copy it into your plugin folder and type `demo:`. For the rest of the plugin API, see [Writing Plugins](/docs/plugins).
+
+</DocsLayout>
