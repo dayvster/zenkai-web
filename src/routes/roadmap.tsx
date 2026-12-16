@@ -1,12 +1,14 @@
 import MainLayout from "@/layouts/MainLayout";
-import Seo from "~/components/Seo";
+import Seo, { pageUrl, SITE_URL } from "~/components/Seo";
 import { Card } from "~/components/Card";
 
 // Mirrors ROADMAP.md in the zenkai repository; keep the two in step.
+type Status = "done" | "in-progress" | "planned";
+
 type Item = {
   title: string;
   desc?: string;
-  done?: boolean;
+  status?: Status;
 };
 
 type Section = {
@@ -17,23 +19,104 @@ type Section = {
 
 const roadmap: Section[] = [
   {
-    section: "v1.7 (released)",
-    intro: "Out now: download it from the home page or install it from the AUR.",
+    section: "Next release",
+    intro: "Done and merged since v1.7, and part of the next release. Build from source to try it today.",
+    items: [
+      {
+        title: "System commands",
+        desc: "Lock, sleep, log out, restart, shut down and empty trash in the main search, with keywords like reboot, power off and recycle bin. Works on Windows, macOS and every Linux desktop, whatever the distribution or init system. Commands that end your session ask for a second Enter.",
+        status: "done",
+      },
+      {
+        title: "Paste from clipboard history",
+        desc: "Enter on a clip: entry pastes it straight into the window you came from. Uses SendInput on Windows, CGEventPost on macOS, and wtype, ydotool or xdotool on Linux.",
+        status: "done",
+      },
+      {
+        title: "Aliases",
+        desc: "A short keyword that runs an app or system command. Add one from the actions menu (Ctrl+K).",
+        status: "done",
+      },
+      {
+        title: "Favourites",
+        desc: "Pinned to the top of an empty search, in the order you added them.",
+        status: "done",
+      },
+      {
+        title: "Web search fallback",
+        desc: "\"Search the web for ...\" when nothing matches, with a choice of search engine.",
+        status: "done",
+      },
+      {
+        title: "Plugin views",
+        desc: "Plugins can open sub-lists, detail views with Markdown, grids for emoji, colours and images, and forms with text, dropdown and checkbox fields, plus toasts for short messages.",
+        status: "done",
+      },
+      {
+        title: "Plugin install command",
+        desc: "zenkai --install, --search, --update and --uninstall, with every file checked against its SHA-256 before it is installed.",
+        status: "done",
+      },
+      {
+        title: "Safer plugins",
+        desc: "The plugin time limit can no longer be escaped, and calls into Zenkai are capped per hook, so a broken plugin can't hang the launcher.",
+        status: "done",
+      },
+      {
+        title: "Crash-safe installs and caches",
+        desc: "Reinstalling a plugin keeps the old copy until the new one is in place, and the app cache and launch counts are written atomically.",
+        status: "done",
+      },
+      {
+        title: "Icons in dmenu mode",
+        desc: "Scripts can give each line an icon name or image path.",
+        status: "done",
+      },
+      {
+        title: "Ready-made builds for every platform",
+        desc: "Each release now ships a Linux AppImage, .deb, Arch package and tarball, a Windows zip and a macOS app, built by GitHub Actions with SHA-256 checksums.",
+        status: "done",
+      },
+      {
+        title: "GPL-3.0 licence",
+        desc: "Zenkai is free software under the GNU General Public License, version 3.",
+        status: "done",
+      },
+      {
+        title: "Pure Zig codebase",
+        desc: "No Python or C++ left in the repository, which also makes the Windows build simpler.",
+        status: "done",
+      },
+    ],
+  },
+  {
+    section: "In progress",
+    items: [
+      {
+        title: "Performance pass",
+        desc: "Faster startup, faster search and less memory.",
+        status: "in-progress",
+      },
+    ],
+  },
+  {
+    section: "v1.7",
+    intro: "The latest release: download it from the home page or install it from the AUR.",
     items: [
       {
         title: "Optional background service with a toggle command",
         desc: "Zenkai starts a new process on every launch, and that stays the default. Anyone who wants it can opt into a resident service (zenkai --service) that a hotkey shows and hides (zenkai --toggle): it opens without a startup and keeps the app list and plugins loaded. Linux first.",
-        done: true,
+        status: "done",
       },
       {
         title: "Clipboard history",
         desc: "Search, pin and copy back past copies with clip:. Needs the background service; passwords marked secret by password managers are never recorded.",
-        done: true,
+        status: "done",
       },
       {
         title: "dmenu mode",
         desc: "Read entries from stdin and print the chosen one, so scripts can use Zenkai as a picker (--dmenu, --prompt).",
-        done: true,
+        status: "done",
       },
     ],
   },
@@ -43,53 +126,33 @@ const roadmap: Section[] = [
       {
         title: "Settings window",
         desc: "Appearance with a live preview, themes, plugins, opacity, corner radius and text sizes.",
-        done: true,
+        status: "done",
       },
-      { title: "Ember theme", done: true },
-      { title: "Bottom bar with borderless shortcuts and line icons", done: true },
-      { title: "Developer toolbox plugin (dev:) and api.now for plugins", done: true },
-      { title: "Square app icon, used by the AUR packages", done: true },
+      { title: "Ember theme", status: "done" },
+      { title: "Bottom bar with borderless shortcuts and line icons", status: "done" },
+      { title: "Developer toolbox plugin (dev:) and api.now for plugins", status: "done" },
+      { title: "Square app icon, used by the AUR packages", status: "done" },
       {
         title: "Source-built zenkai package on the AUR",
         desc: "Next to zenkai-bin, which installs the prebuilt release.",
-        done: true,
-      },
-    ],
-  },
-  {
-    section: "Up next",
-    items: [
-      {
-        title: "System commands",
-        desc: "Lock, sleep, log out, restart, shut down and empty trash in the main search, for every desktop. Today only the Hyprland plugin has lock and sleep.",
-      },
-      {
-        title: "Paste from clipboard history",
-        desc: "Paste a past copy straight into the window you came from, instead of copying it back first.",
+        status: "done",
       },
     ],
   },
   {
     section: "Root search",
     items: [
-      { title: "Fallback commands", desc: "Such as \"Search the web for ...\" when nothing matches." },
-      { title: "Aliases", desc: "A short keyword that runs a specific command." },
-      { title: "Favourites", desc: "Pinned to the top of an empty search." },
+      { title: "More fallback commands", desc: "Such as plugins that offer themselves when nothing matches." },
       { title: "Ranking by use for plugin results", desc: "Not only for apps." },
       { title: "Global hotkeys per command", desc: "Needs the optional background service." },
     ],
   },
   {
-    section: "Plugin API",
+    section: "Plugins",
     items: [
-      { title: "Sub-views", desc: "Open a second list from a result, such as a repository's issues." },
-      { title: "Detail views", desc: "Formatted text, for things like full JSON or a diff." },
-      { title: "Forms and argument fields", desc: "Text inputs and dropdowns before a command runs." },
-      { title: "Grid layout", desc: "For emoji, colours and images." },
-      { title: "Toasts", desc: "Short confirmations and errors." },
       {
-        title: "Plugin index",
-        desc: "An install command, so plugins can be found and updated without copying folders by hand.",
+        title: "A public plugin index",
+        desc: "A shared list of community plugins that zenkai --install reads by default.",
       },
     ],
   },
@@ -116,7 +179,18 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 export default function Roadmap() {
   return (
     <MainLayout>
-      <Seo title="Roadmap" description="What's next for Zenkai: what shipped in each release and what's planned, from root search to a richer plugin API." />
+      <Seo
+        title="Roadmap"
+        description="What's new and next in Zenkai: system commands, paste from clipboard history, aliases, favourites, plugin views and builds for Linux, Windows and macOS."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Zenkai", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Roadmap", item: pageUrl("/roadmap") },
+          ],
+        }}
+      />
       <div class="px-4 sm:px-6 py-12 sm:py-20 max-w-4xl mx-auto w-full">
         <div class="text-center mb-10">
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4">
@@ -148,17 +222,25 @@ export default function Roadmap() {
             <Card class="p-2 sm:p-3 flex flex-col mt-6">
               {section.items.map((item) => (
                 <div class="flex items-start gap-4 px-3 sm:px-4 py-4 border-b border-border-100 last:border-b-0">
-                  {item.done ? (
+                  {item.status === "done" ? (
                     <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-primary flex items-center justify-center" title="Done">
                       <svg viewBox="0 0 16 16" class="w-3 h-3" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3.5 8.5l3 3 6-7" />
                       </svg>
+                      <span class="sr-only">Done:</span>
+                    </span>
+                  ) : item.status === "in-progress" ? (
+                    <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center" title="In progress">
+                      <span class="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                      <span class="sr-only">In progress:</span>
                     </span>
                   ) : (
-                    <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 border-base-50" title="Planned" />
+                    <span class="shrink-0 mt-0.5 w-5 h-5 rounded-full border-2 border-base-50" title="Planned">
+                      <span class="sr-only">Planned:</span>
+                    </span>
                   )}
                   <div class="flex-1 min-w-0">
-                    <h3 class={`text-base font-bold ${item.done ? "text-fg" : "text-white"}`}>{item.title}</h3>
+                    <h3 class={`text-base font-bold ${item.status === "done" ? "text-fg" : "text-white"}`}>{item.title}</h3>
                     {item.desc && <p class="text-sm text-muted leading-relaxed mt-1">{item.desc}</p>}
                   </div>
                 </div>
